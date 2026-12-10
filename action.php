@@ -120,8 +120,8 @@ class action_plugin_imgpaste extends ActionPlugin
 
         // prepare file names
         $tempname = $this->storetemp($data);
-        $filename = $this->createFileName($INPUT->post->str('id'), $mimetypes[$type], $_SERVER['REMOTE_USER']);
-
+        $filename = $this->createFileName($INPUT->post->str('id'), $mimetypes[$type], $INPUT->server->str('REMOTE_USER'));
+        
         // check ACLs
         $auth = auth_quickaclcheck($filename);
         if ($auth < AUTH_UPLOAD) throw new PasteException($lang['uploadfail'], 403);
