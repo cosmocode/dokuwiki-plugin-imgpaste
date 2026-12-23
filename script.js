@@ -141,7 +141,14 @@
         );
 
         if (!response.ok) {
-            throw new Error(response.statusText);
+            let message = response.statusText;
+            try {
+                const payload = await response.json();
+                if (payload && payload.error) message = payload.error;
+            } catch (err) {
+                // body is not our JSON error payload
+            }
+            throw new Error(message);
         }
 
         return await response.json();
@@ -169,7 +176,14 @@
         );
 
         if (!response.ok) {
-            throw new Error(response.statusText);
+            let message = response.statusText;
+            try {
+                const payload = await response.json();
+                if (payload && payload.error) message = payload.error;
+            } catch (err) {
+                // body is not our JSON error payload
+            }
+            throw new Error(message);
         }
 
         return await response.json();

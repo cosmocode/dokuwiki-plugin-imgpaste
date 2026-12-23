@@ -60,7 +60,10 @@ class action_plugin_imgpaste extends ActionPlugin
             $result = $this->storeImage($data, $type);
         } catch (PasteException $e) {
             $this->clean();
-            http_status($e->getCode(), $e->getMessage());
+            // the status line can only carry latin1; deliver the message as UTF-8 JSON instead
+            http_status($e->getCode());
+            header('Content-Type: application/json; charset=utf-8');
+            echo json_encode(['error' => $e->getMessage()]);
             exit;
         }
 
